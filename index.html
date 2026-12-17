@@ -30,6 +30,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--white);color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
+.cover img,.feature .cover img,.line img{clip-path:inset(.6% 0 0 0)}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
 h1{font-size:clamp(38px,5vw,60px)}
 h2{font-size:clamp(32px,3.8vw,46px)}
@@ -469,6 +470,62 @@ fieldset.sec legend .n{display:inline-grid;place-items:center;width:30px;height:
 .ordercard{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:#fff}
 .ordercard .ref{font:700 15px var(--sans);letter-spacing:.06em;color:var(--gold)}
 
+/* ============ PROFESSIONAL POLISH ============ */
+/* launch announcement */
+.announce{background:var(--deep);color:#E9E6F2;font-size:14.5px}
+.announce .in{max-width:calc(1200px + 10vw);margin:auto;padding:9px max(5vw,16px);display:flex;align-items:center;justify-content:center;gap:12px;position:relative;text-align:center}
+.announce p{margin:0;padding-right:36px}
+.announce b{color:var(--gold-soft);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px;margin-right:6px}
+.announce a{color:#fff;font-weight:600;text-underline-offset:3px;white-space:nowrap}
+.announce a:hover{color:var(--gold-soft)}
+.announce button{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#C3C6D8;cursor:pointer;font-size:20px;line-height:1}
+.announce button:hover{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:560px){.announce .lng{display:none}}
+/* header tightens and gains depth once the page scrolls */
+header.site{transition:box-shadow .25s,background .25s}
+header.site .bar{transition:min-height .25s}
+header.site.scrolled{box-shadow:0 8px 24px -14px rgba(15,17,48,.35);background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+header.site.scrolled .bar{min-height:66px}
+/* home hero: the cover rises out of a sunrise arch, echoing the book */
+.hhero{background:linear-gradient(180deg,#FFFFFF 0%,#FBF8F1 100%);padding-bottom:clamp(48px,6vw,88px)}
+.hhero h1{max-width:16ch;text-wrap:balance}
+.coverstage{position:relative;display:grid;place-items:center;padding:clamp(20px,3vw,44px) clamp(16px,3vw,40px) 0;isolation:isolate}
+.coverstage::before{content:"";position:absolute;inset:4% 3% 0;z-index:-1;border-radius:999px 999px 28px 28px;background:radial-gradient(ellipse 85% 42% at 50% 100%,rgba(232,170,96,.55) 0%,rgba(240,200,130,.25) 45%,rgba(240,200,130,0) 75%),linear-gradient(180deg,#F8F1E2 0%,#F1DFB8 100%)}
+.coverstage img{max-width:420px;width:100%;clip-path:inset(.6% 0 0 0)}
+.hhero .avail{display:flex;align-items:flex-start;gap:12px;margin-top:28px;font-size:15px;color:var(--soft)}
+.hhero .avail b{color:var(--ink)}
+.hhero .avail .dot{flex:none;margin-top:7px;width:8px;height:8px;border-radius:50%;background:#3F8F4E;box-shadow:0 0 0 4px rgba(63,143,78,.15)}
+@media(max-width:860px){.coverstage img{max-width:280px}}
+/* credentials strip */
+.creds{background:#fff;border-block:1px solid var(--line);padding:22px max(5vw,16px)}
+.creds ul{list-style:none;margin:0 auto;padding:0;max-width:1200px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.creds li{padding:4px 22px;border-left:1px solid var(--line);font-size:15px;color:var(--soft);line-height:1.4}
+.creds li:first-child{border-left:0;padding-left:0}
+.creds b{display:block;font:600 12.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+@media(max-width:900px){.creds ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}.creds li:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:480px){.creds ul{grid-template-columns:1fr}.creds li{border-left:0;padding-left:0}}
+/* book band on the home page */
+
+.bookband .coverstage img{max-width:340px}
+.kicker{font:700 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.navy .kicker{color:var(--gold-soft)}
+.edchips{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.edchips a{display:flex;flex-direction:column;gap:2px;min-width:132px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.edchips a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.edchips span{font-size:14px;color:var(--soft)}
+.edchips b{font-size:17px}
+/* portrait slot for Felix */
+.portrait{margin:0;position:relative}
+.portrait .ph{aspect-ratio:4/5;max-width:440px;width:100%;border-radius:200px 200px 22px 22px;background:radial-gradient(ellipse 80% 60% at 50% 85%,#4A3F72 0%,#22265A 55%,#17193A 100%);display:grid;place-items:center;position:relative;overflow:hidden}
+.portrait .ph::after{content:"";position:absolute;left:50%;bottom:-22%;width:62%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#F6E6BE 0%,#D7894A 40%,rgba(215,137,74,0) 70%);opacity:.55}
+.portrait .ph span{font:600 clamp(64px,8vw,96px)/1 var(--serif);color:var(--gold-soft);letter-spacing:.04em;position:relative;z-index:1}
+.portrait img{aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 22px 22px;max-width:440px;width:100%}
+.portrait figcaption{font-size:14px;color:var(--soft);margin-top:12px}
+.signature{font:italic 500 26px var(--serif);color:var(--gold);margin:6px 0 22px}
+/* gentle, consistent card lift */
+.card,.prod,.pcard{transition:border-color .2s,box-shadow .25s,transform .25s}
+a.pcard:hover,.prod:hover{box-shadow:0 18px 36px -22px rgba(15,17,48,.35)}
+
 /* toast for quiet confirmations */
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;font-size:15.5px;box-shadow:0 18px 40px rgba(15,17,48,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -477,6 +534,7 @@ fieldset.sec legend .n{display:inline-grid;place-items:center;width:30px;height:
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="announce" id="announce" hidden><div class="in"><p><b>Out now</b><i>Becoming Your Finest &amp; More</i><span class="lng">, in hardback, paperback and ebook. Free delivery on printed copies</span>. <a href="#books">Shop the book</a></p><button type="button" id="announce-x" aria-label="Dismiss announcement">&times;</button></div></div>
 <header class="site">
   <div class="bar">
     <a class="logo" href="#home" aria-label="Becoming Your Finest home"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#17193A"/><path d="M9.5 21a7.5 7.5 0 0 1 15 0z" fill="#C9A65E"/><path d="M6 21h22" stroke="#C9A65E" stroke-width="1.4"/><path d="M10 25h14M13 28.5h8" stroke="#C9A65E" stroke-width="1.2" opacity=".6"/></svg><span><b>BECOMING YOUR FINEST</b><small><i>Growing in Faith.</i> <i>Living with Purpose.</i></small></span></a>
@@ -496,16 +554,22 @@ fieldset.sec legend .n{display:inline-grid;place-items:center;width:30px;height:
 <main id="main">
 <div class="page" data-slug="home" data-title="Becoming Your Finest" id="page-home">
 
-<section class="hero"><div class="wrap split">
+<section class="hero hhero"><div class="wrap split">
   <div>
     <div class="orn"><i></i></div>
     <h1>Who you are today is not the limit of who you can become.</h1>
     <p class="lead">Becoming Your Finest is a home for personal growth and purposeful leadership, built on five disciplines: mindset, choices, attitude, faith and action.</p>
     <div class="btns"><a class="btn" href="#assessment">Begin your journey</a><a class="btn alt" href="#book">Discover the book</a></div>
-    <p class="by">From Felix Donkor, author of <i>Becoming Your Finest &amp; More</i>.</p>
+    <p class="avail"><span class="dot" aria-hidden="true"></span><span><b>The book is out now.</b> Hardback, paperback and ebook<span data-from></span>, delivered worldwide.</span></p>
   </div>
-  <picture class="cover"><img src="" data-cover width="760" height="1129" alt="The book Becoming Your Finest and More: A Journey of Choice, Gratitude, Mindset and Faith, by Felix Donkor"></picture>
+  <div class="coverstage"><img src="" data-cover width="760" height="1129" alt="The book Becoming Your Finest and More: A Journey of Choice, Gratitude, Mindset and Faith, by Felix Donkor"></div>
 </div></section>
+<section class="creds" aria-label="About Felix Donkor"><ul>
+  <li><b>Author</b><i>Becoming Your Finest &amp; More</i></li>
+  <li><b>Convenor</b>Pan African AI &amp; Innovation Summit</li>
+  <li><b>Researcher</b>PhD candidate, Youth Leadership and Development</li>
+  <li><b>Marketer</b>Chartered Marketer and MBA</li>
+</ul></section>
 
 <section class="band navy jband" aria-label="The journey"><div class="wrap split">
   <div>
@@ -564,28 +628,36 @@ fieldset.sec legend .n{display:inline-grid;place-items:center;width:30px;height:
   <a class="btn alt" href="#about/manifesto">Read the manifesto</a>
 </div></section>
 
-<section class="band"><div class="wrap split">
-  <picture class="cover" style="max-width:340px;margin-inline:auto;width:100%"><img src="" data-cover width="760" height="1129" alt="" loading="lazy"></picture>
+<section class="band mist bookband"><div class="wrap split">
+  <div class="coverstage"><img src="" data-cover width="760" height="1129" alt="" loading="lazy"></div>
   <div>
+    <p class="kicker">The book</p>
     <h2>The book where the journey begins</h2>
     <p class="lead" style="margin-top:16px"><i>Becoming Your Finest &amp; More: A Journey of Choice, Gratitude, Mindset and Faith</i> draws on memoir, scripture and personal reflection to show how ordinary decisions, made well, shape an extraordinary life.</p>
-    <div class="btns mt"><a class="btn" href="#book">About the book</a><a class="btn alt" href="#book/buy">Buy the book</a></div>
+    <ul class="edchips" id="edchips" aria-label="Editions"></ul>
+    <div class="btns mt"><a class="btn" href="#books">Shop all editions</a><a class="btn alt" href="#book">About the book</a></div>
+    <p class="note" style="margin:18px 0 0">Free delivery on printed copies. Secure checkout with Paystack and Stripe.</p>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap split" style="align-items:start">
+<section class="band"><div class="wrap split">
+  <figure class="portrait">
+    <!-- PORTRAIT: replace the .ph block with <img src="felix-donkor.jpg" alt="Felix Donkor" width="880" height="1100"> -->
+    <div class="ph" role="img" aria-label="Portrait of Felix Donkor, to be added"><span>FD</span></div>
+    <figcaption>Portrait to be supplied.</figcaption>
+  </figure>
   <div>
+    <p class="kicker">The author</p>
     <h2>Meet Felix Donkor</h2>
     <p class="lead" style="margin-top:16px">Author, mentor and convenor of leaders, working between London and Accra.</p>
     <p>The people I admire most were not finished when they started. They chose, again and again, to become finer than they were. Becoming Your Finest is my invitation to you to make that choice too.</p>
-    <a class="textlink" href="#about">Read Felix’s story</a>
+    <p class="signature">Felix Donkor</p>
+    <ul class="ticks">
+      <li><b>Summit Director and Convenor</b><span>Pan African AI &amp; Innovation Summit</span></li>
+      <li><b>Chartered Marketer and MBA</b><span>Marketing leadership in international firms</span></li>
+    </ul>
+    <div class="btns mt"><a class="btn alt" href="#about">Read Felix’s story</a><a class="btn" href="#speaking">Invite Felix to speak</a></div>
   </div>
-  <ul class="ticks">
-    <li><b>Author</b><span><i>Becoming Your Finest &amp; More</i></span></li>
-    <li><b>Summit Director and Convenor</b><span>Pan African AI &amp; Innovation Summit</span></li>
-    <li><b>PhD candidate</b><span>Youth Leadership and Development</span></li>
-    <li><b>Chartered Marketer and MBA</b><span>Marketing leadership in international firms</span></li>
-  </ul>
 </div></section>
 
 <section class="band mist"><div class="wrap">
@@ -1724,9 +1796,14 @@ const renderOrder = () => {
 };
 
 /* ---- render everything that depends on cart or currency, keeping keyboard focus where it was ---- */
+const renderPromo = () => {
+  const ok = ITEMS.filter(it => priceOf(it) != null), lo = ok.length ? Math.min(...ok.map(priceOf)) : null;
+  document.querySelectorAll('[data-from]').forEach(el => el.textContent = lo != null ? `, from ${money(lo)}` : '');
+  if($('edchips')) $('edchips').innerHTML = ok.map(it => `<li><a href="#book/buy" data-pick="${it.id}"><span>${esc(it.name)}</span><b>${money(priceOf(it))}</b></a></li>`).join('');
+};
 const renderAll = () => {
   const a = document.activeElement, id = a && a.id;
-  badge(); renderProducts(); renderPDP(); if(dlg.open) renderCart(); updateCheckout(); fillCur();
+  badge(); renderPromo(); renderProducts(); renderPDP(); if(dlg.open) renderCart(); updateCheckout(); fillCur();
   if(id && a !== document.activeElement){
     let t = $(id); if(!t || t.disabled) t = $(id.replace(/^(inc|dec)-/, 'q-')) || $('pq');
     t?.focus();
@@ -1775,6 +1852,10 @@ addEventListener('byf:route', e => {
   if(e.detail.name === 'thanks'){ if(store.get('byf-pending-order', null)){ cart = []; save(); store.set('byf-pending-order', null); renderAll(); } renderOrder(); }
   if(e.detail.name === 'book') renderPDP();
 });
+/* launch announcement, dismissible and remembered */
+{ const an = $('announce'); if(an && !store.get('byf-announce-1', false)){ an.hidden = false; $('announce-x').addEventListener('click', () => { an.hidden = true; store.set('byf-announce-1', true); document.querySelector('header.site .logo').focus(); }); } }
+/* header gains depth once the page scrolls */
+{ const hd = document.querySelector('header.site'); let on = false; const f = () => { const n = scrollY > 12; if(n !== on){ on = n; hd.classList.toggle('scrolled', n); } }; addEventListener('scroll', f, {passive:true}); f(); }
 /* other tabs: keep the cart in step when it changes elsewhere */
 addEventListener('storage', e => { if(e.key === 'byf-cart'){ cart = store.get('byf-cart', []).filter(l => byId(l?.id)); renderAll(); } });
 
